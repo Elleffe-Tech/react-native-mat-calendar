@@ -11283,6 +11283,7 @@ __metadata:
     react: "*"
     react-native: "*"
     react-native-paper: "*"
+    react-native-safe-area-context: "*"
   languageName: unknown
   linkType: soft
 
