@@ -156,6 +156,68 @@ export default function App() {
 }
 ```
 
+### TypeScript Generic Types
+
+The `FullCalendar` component supports generic types for type-safe event handling:
+
+```typescript
+import { FullCalendar, CalendarEvent, EventsByDate, ViewMode } from 'react-native-mat-calendar';
+import { useState } from 'react';
+
+// Define your custom event data type
+interface JobPlan {
+  jobId: string;
+  customerName: string;
+  jobType: 'installation' | 'maintenance' | 'repair';
+  assignedTechnician: string;
+  priority: 'low' | 'medium' | 'high';
+}
+
+// Create typed events
+const eventsByDate: EventsByDate<JobPlan> = {
+  '20241215': [
+    {
+      id: '1',
+      date: '20241215',
+      startTime: '09:00',
+      endTime: '11:00',
+      color: '#4CAF50',
+      data: {
+        jobId: 'JOB-001',
+        customerName: 'Acme Corp',
+        jobType: 'installation',
+        assignedTechnician: 'John Doe',
+        priority: 'high',
+      },
+    },
+  ],
+};
+
+function JobCalendar() {
+  const [viewMode, setViewMode] = useState<ViewMode>('month');
+  const [currentDate, setCurrentDate] = useState('20241215');
+  const [selectedDate, setSelectedDate] = useState<string | undefined>();
+
+  const handleEventPress = (event: CalendarEvent<JobPlan>) => {
+    // event.data is now fully typed as JobPlan
+    console.log('Job ID:', event.data.jobId);
+    console.log('Customer:', event.data.customerName);
+  };
+
+  return (
+    <FullCalendar<JobPlan>
+      events={eventsByDate}
+      onEventPress={handleEventPress}
+      viewMode={viewMode}
+      currentDate={currentDate}
+      selectedDate={selectedDate}
+      onDateChange={setCurrentDate}
+      onViewModeChange={setViewMode}
+    />
+  );
+}
+```
+
 ## API Reference
 
 ### FullCalendar Props
@@ -307,44 +369,6 @@ Show a line indicating the current time in day/week views:
   viewMode="day"
   todayNowColorLine="#FF0000" // Red line
 />
-```
-
-## TypeScript Support
-
-This library is fully typed with TypeScript. All types are exported:
-
-```typescript
-import {
-  FullCalendar,
-  CalendarEvent,
-  EventsByDate,
-  ViewMode,
-  FullCalendarProps,
-} from 'react-native-mat-calendar';
-```
-
-You can also use generic types for typed event data:
-
-```typescript
-interface MyEventData {
-  title: string;
-  description: string;
-  location: string;
-}
-
-const events: CalendarEvent<MyEventData>[] = [
-  {
-    id: '1',
-    date: '20241215',
-    startTime: '10:00',
-    endTime: '11:00',
-    data: {
-      title: 'Meeting',
-      description: 'Team sync',
-      location: 'Room A',
-    },
-  },
-];
 ```
 
 ## Contributing
